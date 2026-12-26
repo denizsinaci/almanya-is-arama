@@ -62,6 +62,8 @@ const BOLUMLER = ["deneyim", "projeler", "egitim"] as const
 const nesne = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === "object" && !Array.isArray(v)
 const dolu = (v: unknown): v is string => typeof v === "string" && v.trim() !== ""
 const metinler = (v: unknown): v is string[] => Array.isArray(v) && v.every(dolu)
+/** Bir nesnenin içindeki bütün metinler */
+const metinleri = (x: unknown): string[] => typeof x === "string" ? [x] : x !== null && typeof x === "object" ? Object.values(x).flatMap(metinleri) : []
 const kucuk = (m: string) => m.normalize("NFC").replace(/İ/g, "i").toLowerCase().replace(/\s+/g, " ").trim()
 
 // --------------------------------------------------------------------------- denetim
@@ -200,14 +202,16 @@ export function basvuruSorunlari(b: unknown, cv: Cv, ek: { ilan: string; profil:
     else if (duzey(d.seviye) !== duzey(asil)) s.push(`cv.diller: ${d.kaynak} seviyesi cv.json'da "${asil}"`)
   }
   const yazi = [v.onyazi.konu, ...v.onyazi.paragraflar].join("\n")
+  // Belgeler olduğu gibi gönderilebilmeli: "[şirket adı]" ya da "XXX" gibi doldurulacak yer kalmaz.
+  for (const m of metinleri([v.cv, v.onyazi]).join("\n").matchAll(/\[[^\]]*\]|\bX{3,}\b|_{3,}/g)) {
+    s.push(`doldurulacak boşluk kalmış: "${m[0]}". Cümleyi eldeki bilgiyle tamamla ya da çıkar`)
+  }
   sayiBak("onyazi", yazi, `${hepsi}\n${ek.profil}\n${ek.ilan}`)
   const cvMetni = [v.cv.baslik, v.cv.ozet, ...v.cv.beceriler.flatMap((g) => [g.grup ?? "", ...g.liste.map((x) => typeof x === "string" ? x : x.metin)]), ...BOLUMLER.flatMap((a) => (v.cv[a] ?? []).flatMap((k) => (k.maddeler ?? []).map((m) => m.metin)))].join("\n")
   for (const e of v.eksikler) if (geciyor(cvMetni, e)) s.push(`"${e}" hem eksikler listesinde hem CV metninde`)
   return s
 }
 
-/** Ön yazıda kullanıcının kendisinin dolduracağı yerler: [Buraya …] */
-export const bosluklar = (b: Basvuru) => [...b.onyazi.paragraflar.join("\n").matchAll(/\[[^\]]+\]/g)].map((m) => m[0])
 /** Seçime girmeyen işler: CV'de boşluk bırakır */
 export const girmeyenler = (b: Basvuru, cv: Cv) => cv.deneyim.filter((k) => !b.cv.deneyim.some((x) => x.id === k.id))
 
@@ -305,12 +309,7 @@ export function word(parcalar: Parca[], baslik: string, dil: "en" | "de"): Uint8
   const W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
   const TUR = "application/vnd.openxmlformats-officedocument.wordprocessingml"
   const urller: string[] = []
-  // [ … ] kullanıcının dolduracağı yerdir, sarı görünür.
-  const yazi = (m: string, ozellik = "") =>
-    m.split(/(\[[^\]]+\])/).filter(Boolean).map((k) => {
-      const o = ozellik + (k.startsWith("[") && k.endsWith("]") ? '<w:highlight w:val="yellow"/>' : "")
-      return `<w:r>${o ? `<w:rPr>${o}</w:rPr>` : ""}<w:t xml:space="preserve">${xml(k)}</w:t></w:r>`
-    }).join("")
+  const yazi = (m: string, ozellik = "") => `<w:r>${ozellik ? `<w:rPr>${ozellik}</w:rPr>` : ""}<w:t xml:space="preserve">${xml(m)}</w:t></w:r>`
   const par = (stil: string, ic: string) => `<w:p><w:pPr><w:pStyle w:val="${stil}"/></w:pPr>${ic}</w:p>`
   const govde = parcalar.map((k) => {
     if (k.tur === "adres") return par("Adres", k.metin.split("\n").map((m) => yazi(m)).join("<w:r><w:br/></w:r>"))

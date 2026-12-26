@@ -1,11 +1,13 @@
 ---
 name: basvuru
-description: Kullanıcının seçtiği ilana göre CV ve ön yazı taslağı hazırlar (Word, yoksa PDF). Kullanıcı listeden bir numara yazdığında, "3 için CV hazırla", "ön yazı yaz", "bu ilana başvurmak istiyorum" ya da "CV'm yok, hazırla" dediğinde kullan.
+description: Kullanıcının seçtiği ilana göre CV ve ön yazı hazırlar (Word, yoksa PDF). Kullanıcı listeden bir numara yazdığında, "3 için CV hazırla", "ön yazı yaz", "bu ilana başvurmak istiyorum" ya da "CV'm yok, hazırla" dediğinde kullan.
 ---
 
 # İlana göre CV ve ön yazı
 
 Amaç: İlanın istedikleriyle kullanıcının gerçekten yaptıklarının **kesişimini** öne çıkarmak. Uydurma yok, abartma yok. İlanda istenip kullanıcıda olmayan şey CV'ye girmez, kullanıcıya söylenir.
+
+İki belge de **eksiksiz ve gönderilebilir** olur. İçinde doldurulacak yer, köşeli parantez, kullanıcıya not ya da "taslak" yazısı bulunmaz. Kullanıcı sonra okur ve istediğini değiştirir.
 
 Komutlar burada `ilan <iş>` diye yazılır. Mac'te `sh ilan.sh <iş>`, Windows'ta `./ilan.cmd <iş>` olarak çalıştır.
 
@@ -82,11 +84,12 @@ Dosyayı yazdıktan sonra bir cümleyle söyle: bilgileri yalnızca bu bilgisaya
 - "Temel düzeyde" gibi sınırları koru ("basic Python" yalnızca "Python" olmaz).
 - `ozet` 2-3 cümle: kim, kaç yıl, bu ilana değen iki üç şey. CV en çok 2 sayfa.
 
-**Ön yazı** (3-4 kısa paragraf, en çok 250 kelime, 1 sayfa)
+**Ön yazı** (baştan sona tamamlanmış mektup: 4-5 kısa paragraf, 180-300 kelime, 1 sayfa)
 - İlandaki asıl işten başla, kullanıcının yaptığı iki somut şeyle bağla. Klişe yazma ("hochmotiviert", "team player", "passionate").
 - Önemli bir eksik varsa saklama, bir cümleyle dürüstçe yaz ya da yakın deneyimi söyle.
-- Neden bu şirketi istediğini bilemezsin. Uydurma; tek bir yer bırak: `[Buraya kendi cümleni yaz: neden bu şirket?]` Program bunu Word'de sarı gösterir.
-- İlan maaş beklentisi ya da başlama tarihi istiyorsa ve kullanıcı söylemediyse aynı biçimde boşluk bırak.
+- "Neden bu iş, neden bu şirket" kısmını da sen yaz. Dayanağın ilanda yazan somut bir şey (görev, ürün, çalışma biçimi) ve kullanıcının yaptığı işle bağı olsun: "An der Stelle reizt mich, dass Konstruktion und Berechnung in einer Hand liegen." Kullanıcının söylemediği bir geçmiş ya da duygu uydurma ("ürünlerinizi yıllardır kullanıyorum", "çocukluk hayalim").
+- İlan maaş beklentisi ya da başlama tarihi istiyorsa ve kullanıcı söylemediyse mektuba yazma, sohbette sor: "İlan maaş beklentini istiyor. Rakam verirsen ekleyeyim." Dosyaları bunu beklemeden oluştur.
+- Son paragraf kısa bir kapanış ve görüşme isteği.
 - Çalışma iznini yalnızca kullanıcının söylediği kadar yaz.
 - İlanda ilgili kişinin adı yoksa "Sehr geehrte Damen und Herren," ya da "Dear Hiring Team,".
 
@@ -94,20 +97,20 @@ Dosyayı yazdıktan sonra bir cümleyle söyle: bilgileri yalnızca bu bilgisaya
 
 `ilan basvuru <id>` çalıştır. Word varsa Word, yoksa PDF yazılır; program kendisi bakar. Kullanıcı biçimi söylediyse sona `--word` ya da `--pdf` ekle.
 
-Program dayanağı olmayan beceriyi, sayıyı, unvanı ve dil seviyesini reddeder. Hata verirse **metni** düzelt, `cv.json` dosyasını değil. Program her uydurmayı yakalayamaz; çalıştırmadan önce her cümleyi `cv.json` ile kendin karşılaştır.
+Program dayanağı olmayan beceriyi, sayıyı, unvanı ve dil seviyesini reddeder; içinde boşluk kalmış metni de kabul etmez. Hata verirse **metni** düzelt, `cv.json` dosyasını değil. Program her uydurmayı yakalayamaz; çalıştırmadan önce her cümleyi `cv.json` ile kendin karşılaştır.
 
 ## 6. Kullanıcıya göster
 
 1. İki dosyayı tıklanabilir bağlantı olarak ver.
 2. Kısa bir tablo: **İlanın istediği | Sende karşılığı**. En önemli 5-8 şart. Olmayanlara "Yok" yaz, yakın olanlara neyin yakın olduğunu.
-3. CV'ye girmeyen iş ya da ön yazıda doldurulacak yer varsa söyle.
+3. CV'ye girmeyen bir iş ya da ilanın istediği ama mektuba yazamadığın bir bilgi (maaş, başlama tarihi) varsa söyle.
 4. Her seferinde, aynen:
 
-> **Bunlar taslak. Göndermeden önce CV'yi de ön yazıyı da baştan sona kendin oku ve düzelt.** Yanlış ya da abartılı bir cümle kalmış olabilir; altında senin adın var.
+> **Göndermeden önce CV'yi de ön yazıyı da baştan sona kendin oku, istediğin yeri değiştir.** Yanlış ya da sana uymayan bir cümle kalmış olabilir; altında senin adın var.
 >
 > Tabloda "Yok" yazan ama aslında yaptığın bir şey varsa söyle, ekleyip yeniden yazayım.
 
 - Metin kullanıcının iyi bilmediği bir dildeyse ön yazının Türkçe özetini de ver.
-- PDF yazıldıysa: "PDF'i düzenleyemezsin. Değiştirmek istediğin yeri bana yaz ya da Pages veya Google Docs kullanıyorsan 'Word olarak ver' de." Boşluk bıraktıysan ne yazmak istediğini sor ve yeniden oluştur.
+- PDF yazıldıysa: "PDF'i düzenleyemezsin. Değiştirmek istediğin yeri bana yaz ya da Pages veya Google Docs kullanıyorsan 'Word olarak ver' de."
 - Kullanıcı yeni bir bilgi verirse `cv.json` dosyasına ekle, metni düzelt, komutu yeniden çalıştır. Eski dosya silinmez, yenisinin adı `_2` ile biter.
 - Başvuruyu sen göndermezsin.

@@ -420,6 +420,9 @@ dene("başvuru: örnek geçer, dayanağı olmayan her şey reddedilir", () => {
   assert.match(bozuk((b) => b.cv.deneyim.push({ id: "d9" })), /"d9" cv.json'da yok/)
   assert.match(bozuk((b) => (b.cv.diller[1].seviye = "B2")), /Almanca seviyesi cv.json'da "A2"/)
   assert.match(bozuk((b) => b.cv.diller.push({ kaynak: "Fransızca", metin: "Französisch", seviye: "B1" })), /Fransızca/)
+  // Doldurulacak yer kalamaz
+  assert.match(bozuk((b) => b.onyazi.paragraflar.push("[Buraya kendi cümleni yaz]")), /boşluk kalmış: "\[Buraya kendi cümleni yaz\]"/)
+  assert.match(bozuk((b) => (b.onyazi.hitap = "Sehr geehrte Frau XXX,")), /boşluk kalmış: "XXX"/)
   // Eksik olduğu bilinen şey CV'ye giremez
   assert.match(bozuk((b) => (b.cv.ozet += " Erfahrung mit SAP PLM.")), /"SAP PLM" hem eksikler/)
   assert.match(basvuruSorunlari({}, CV, EK).join(), /alanları olmalı/)
@@ -453,16 +456,14 @@ dene("basvuru: Word dosyaları; tarih ve şirket cv.json'dan gelir, eskisi silin
   const s = basvurulu()
   const { kod, cikti } = await s.calis("basvuru", "ba-10001-1-S", "--word")
   assert.equal(kod, 0, cikti)
-  assert.match(cikti, /doldur.*\[Buraya kendi cümleni yaz/)
   assert.match(cikti, /kullanıcıda olmayan: SAP PLM/)
   const m = s.oku(`${KLASOR}/Ornek-Kisi-CV.docx`)
   assert.ok(m.includes(">09/2023 – heute<") && m.includes(">Uydurma Makine A.Ş., Bursa<") && m.includes('w:val="de-DE"'))
   assert.ok(m.includes('Target="mailto:ornek.kisi@example.com" TargetMode="External"'))
   assert.ok(!m.includes("SAP PLM"))
-  const o = s.oku(`${KLASOR}/Ornek-Kisi-Anschreiben-TASLAK.docx`)
-  assert.match(o, /<w:highlight w:val="yellow"\/><\/w:rPr><w:t [^>]*>\[Buraya kendi cümleni yaz: neden bu şirket\?\]</)
+  const o = s.oku(`${KLASOR}/Ornek-Kisi-Anschreiben.docx`)
   assert.ok(o.includes(">5. Januar 2027<") && o.includes("Örnek &amp; Söhne GmbH"))
-  assert.match((await s.calis("basvuru", "ba-10001-1-S", "--word")).cikti, /Ornek-Kisi-CV_2\.docx[^]*TASLAK_2\.docx/)
+  assert.match((await s.calis("basvuru", "ba-10001-1-S", "--word")).cikti, /Ornek-Kisi-CV_2\.docx[^]*Anschreiben_2\.docx/)
   assert.equal(s.istekler.length, 0)
 })
 

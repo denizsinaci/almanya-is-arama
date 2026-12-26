@@ -2,7 +2,7 @@
 
 "Bana iş ara" yazarsın. Claude, LinkedIn, Arbeitsagentur ve Arbeitnow'daki ilanlara bakar, en uygun olanların metnini baştan sona okur ve sana Türkçe bir liste verir: neden uygun, nelere dikkat etmeli, Almanca gerçekten şart mı.
 
-Beğendiğin ilanın numarasını yazarsan o ilana göre CV'ni ve ön yazı taslağını da hazırlar.
+Beğendiğin ilanın numarasını yazarsan o ilana göre CV'ni ve ön yazını da hazırlar.
 
 Her meslek için çalışır, Ausbildung da arar: ne arayacağını CV'nden çıkarır. Kendi bilgisayarında çalışır, arada bir sunucu yoktur.
 
@@ -36,7 +36,7 @@ Claude bir komut çalıştırmadan önce sana sorabilir, onayla. Sonra CV'ni PDF
 
 Ertesi gün aynı sohbete dön ve `bana iş ara` yaz. Yeni sohbet açarsan yine aynı klasörü seç. Günde bir kez yeterli; sonraki aramalar yalnızca yeni ilanlara bakar.
 
-**CV ve ön yazı.** Listeden beğendiğin ilanın numarasını yaz. Claude ilanın istedikleriyle senin gerçekten yaptıklarını karşılaştırır, ortak olanları öne çıkarır ve `basvurular` klasörüne iki dosya koyar: CV ve ön yazı taslağı. Bilgisayarında Word varsa Word, yoksa PDF olarak. İlanda istenip sende olmayanları CV'ye yazmaz, sana ayrıca söyler. CV'n yoksa birkaç soruyla birlikte hazırlarsınız.
+**CV ve ön yazı.** Listeden beğendiğin ilanın numarasını yaz. Claude ilanın istedikleriyle senin gerçekten yaptıklarını karşılaştırır, ortak olanları öne çıkarır ve `basvurular` klasörüne iki dosya koyar: CV ve ön yazı. İkisi de tamamlanmış olur; okur, istediğin yeri değiştirirsin. Bilgisayarında Word varsa Word, yoksa PDF olarak. İlanda istenip sende olmayanları CV'ye yazmaz, sana ayrıca söyler. CV'n yoksa birkaç soruyla birlikte hazırlarsınız.
 
 **Listeyi kaydetme.** Her aramanın sonunda Claude listeyi dosyaya kaydetmek isteyip istemediğini sorar. "Evet" dersen ilanlar bağlantılarıyla birlikte `listeler` klasörüne yazılır: bilgisayarında Excel varsa Excel, yoksa PDF olarak. Her ilanın istediği dil ayrı bir sütunda yazar.
 
@@ -58,7 +58,7 @@ Ertesi gün aynı sohbete dön ve `bana iş ara` yaz. Yeni sohbet açarsan yine 
 - **Claude yanılabilir.** Başvurmadan önce ilanı kendin aç ve oku.
 - **Almanca mesleğe göre değişir.** Mühendislik ve yazılımda İngilizceyle iş bulunabiliyor. Bakım, satış, büro gibi işlerde ilanların çoğu iyi Almanca ister, Almancan azsa liste kısa olur.
 - **Diploma tanınması (Anerkennung).** Doktor, hemşire, öğretmen gibi mesleklerde yabancı diplomanın Almanya'da tanınması gerekir. Claude ilandaki şarta bakar, ama kesin bilgi için [resmî siteye](https://www.anerkennung-in-deutschland.de) bak.
-- **CV ve ön yazı taslaktır, göndermeden önce mutlaka kendin kontrol et.** Program, bilgilerinde olmayan bir beceriyi, sayıyı, kıdemi ya da dil seviyesini reddeder; ama her yanlış cümleyi yakalayamaz.
+- **CV ve ön yazıyı göndermeden önce mutlaka kendin kontrol et.** Program, bilgilerinde olmayan bir beceriyi, sayıyı, kıdemi ya da dil seviyesini reddeder; ama her yanlış cümleyi yakalayamaz.
 - **Senin yerine başvurmaz.** Dosyaları sen gönderirsin.
 - Kiralık işçi ilanları (Zeitarbeit) Arbeitsagentur'da yalnızca istersen aranır. Arada kaçan olursa listede "Dikkat" bölümünde yazar.
 

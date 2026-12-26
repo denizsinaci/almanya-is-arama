@@ -100,7 +100,7 @@ Sonra: "Bir ilanı merak ettiysen '3'ü anlat' yaz. Yarın yine 'bana iş ara' y
 
 En son, listede en az bir ilan varsa şu iki soru:
 
-> 1. Hangi ilanı beğendin? Numarasını yaz, o ilana göre CV'ni ve ön yazı taslağını hazırlayayım.
+> 1. Hangi ilanı beğendin? Numarasını yaz, o ilana göre CV'ni ve ön yazını hazırlayayım.
 > 2. Bu listeyi bağlantılarıyla birlikte bir dosyaya kaydedeyim mi? (Evet / Hayır)
 
 - Kullanıcı yalnızca numara yazarsa **basvuru** becerisine geç. Birden çok numara yazarsa sırayla, her biri için ayrı ayrı.

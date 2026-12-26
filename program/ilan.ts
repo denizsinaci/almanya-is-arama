@@ -6,7 +6,7 @@
 //   ilan bitti <dosya>                  sonuç dosyasındaki bağlantıları denetler, ilanları kapatır
 //   ilan kaydet <dosya> [--excel|--pdf] sonuç listesini listeler/ içine Excel ya da PDF olarak yazar
 //   ilan bul <dosya> <no>               sonuç listesindeki ilanın id'sini ve metninin yerini söyler
-//   ilan basvuru <id> [--word|--pdf]    CV ve ön yazı taslağını basvurular/ içine yazar
+//   ilan basvuru <id> [--word|--pdf]    CV ve ön yazıyı basvurular/ içine yazar
 import { Istekci, type Ortam, SINIRLAR, type Site, SITE_ADI, SiteBitti } from "./sinir.ts"
 import { Depo, type Ilan } from "./depo.ts"
 import { type Profil, profilSorunlari } from "./profil.ts"
@@ -530,7 +530,7 @@ function basvuruYaz(args: string[], d: Depo, o: TamOrtam) {
   const kisi = dosyaAdi(cv.ad, 40) || "CV"
   const belgeler = [
     { ad: `${kisi}-CV`, baslik: `${cv.ad}, CV`, duzen: basvuru.cvDuzeni(b, cv), enCok: 2 },
-    { ad: `${kisi}-${b.dil === "de" ? "Anschreiben" : "Cover-Letter"}-TASLAK`, baslik: `${cv.ad}, ${b.onyazi.konu}`, duzen: basvuru.onyaziDuzeni(b, cv, i, o.simdi()), enCok: 1 },
+    { ad: `${kisi}-${b.dil === "de" ? "Anschreiben" : "Cover-Letter"}`, baslik: `${cv.ad}, ${b.onyazi.konu}`, duzen: basvuru.onyaziDuzeni(b, cv, i, o.simdi()), enCok: 1 },
   ].map((x) => ({ ...x, pdf: yazi && basvuru.pdf(x.duzen, x.baslik, b.dil, yazi) }))
   const klasor = `${o.basvuruKlasoru}/${[dosyaAdi(i.sirket ?? "", 40), dosyaAdi(i.baslik.replace(/\([^)]*\)/g, ""), 50)].filter(Boolean).join("_") || id}`
   Deno.mkdirSync(klasor, { recursive: true })
@@ -543,7 +543,6 @@ function basvuruYaz(args: string[], d: Depo, o: TamOrtam) {
     o.yaz(`Kaydedildi: ${yol}${s ? ` (yaklaşık ${s} sayfa${s > belgeler[n].enCok ? `; en çok ${belgeler[n].enCok} olmalı, kısalt ve yeniden yaz` : ""})` : ""}`)
   })
   for (const k of basvuru.girmeyenler(b, cv)) o.yaz(`CV'ye girmeyen iş, kullanıcıya söyle: ${k.unvan}, ${k.kurum}`)
-  for (const m of basvuru.bosluklar(b)) o.yaz(`Ön yazıda kullanıcının dolduracağı yer: ${m}`)
   if (b.eksikler.length) o.yaz(`İlanın istediği, kullanıcıda olmayan: ${b.eksikler.join("; ")}`)
 }
 
