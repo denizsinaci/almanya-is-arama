@@ -53,6 +53,8 @@ export interface Basvuru {
     /** kaynak: cv.json'daki dil adı */
     diller: { kaynak: string; metin: string; seviye: string }[]
   }
+  /** Yalnızca ilan kaydındaki ad bozuksa: şirketin ilan metninde geçen adı */
+  sirket?: string
   onyazi: { konu: string; hitap: string; paragraflar: string[]; kapanis: string }
   /** İlanın istediği ama kullanıcıda olmayanlar, kısa: "Kubernetes" */
   eksikler: string[]
@@ -133,6 +135,7 @@ export function basvuruSorunlari(b: unknown, cv: Cv, ek: { ilan: string; profil:
   if (s.length) return s
 
   const v = b as unknown as Basvuru
+  if (b.sirket !== undefined && !(dolu(b.sirket) && geciyor(ek.ilan, b.sirket))) s.push("sirket: ilan metninde aynen geçmeli; ilan kaydındaki ad doğruysa hiç yazma")
   const hepsi = [
     ...BOLUMLER.flatMap((a) => cv[a].flatMap((k) => [k.unvan, k.kurum, k.yer ?? "", k.bas ?? "", k.bit ?? "", ...k.maddeler])),
     ...cv.beceriler,
@@ -224,7 +227,7 @@ type Parca =
   | { tur: "beceri"; grup: string; metin: string }
 
 const ETIKET = {
-  en: { ozet: "Profile", beceriler: "Key skills", deneyim: "Experience", projeler: "Projects", egitim: "Education", belgeler: "Certificates", diller: "Languages", devam: "today", yerel: "en-GB" },
+  en: { ozet: "Profile", beceriler: "Key skills", deneyim: "Experience", projeler: "Projects", egitim: "Education", belgeler: "Certificates", diller: "Languages", devam: "present", yerel: "en-GB" },
   de: { ozet: "Profil", beceriler: "Kenntnisse", deneyim: "Berufserfahrung", projeler: "Projekte", egitim: "Ausbildung", belgeler: "Zertifikate", diller: "Sprachen", devam: "heute", yerel: "de-DE" },
 }
 

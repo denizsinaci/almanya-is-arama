@@ -91,7 +91,8 @@ Dosyayı yazdıktan sonra bir cümleyle söyle: bilgileri yalnızca bu bilgisaya
 - İlan maaş beklentisi ya da başlama tarihi istiyorsa ve kullanıcı söylemediyse mektuba yazma, sohbette sor: "İlan maaş beklentini istiyor. Rakam verirsen ekleyeyim." Dosyaları bunu beklemeden oluştur.
 - Son paragraf kısa bir kapanış ve görüşme isteği.
 - Çalışma iznini yalnızca kullanıcının söylediği kadar yaz.
-- İlanda ilgili kişinin adı yoksa "Sehr geehrte Damen und Herren," ya da "Dear Hiring Team,".
+- İlanda ilgili kişinin adı varsa (e-posta adresinde de olabilir) adıyla yaz; Herr mi Frau mı yazmıyorsa tahmin etme: "Guten Tag Franziska Muster," ya da "Dear Franziska Muster,". Ad yoksa "Sehr geehrte Damen und Herren," ya da "Dear Hiring Team,".
+- `ilan bul` şirketin adını bozuk gösteriyorsa ("Muster C enter GmbH") `"sirket"` alanına ilan metnindeki doğru adı yaz. Ad doğruysa bu alanı hiç yazma.
 
 ## 5. Dosyaları oluştur
 

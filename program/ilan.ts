@@ -528,11 +528,12 @@ function basvuruYaz(args: string[], d: Depo, o: TamOrtam) {
     bicim = "--word"
   }
   const kisi = dosyaAdi(cv.ad, 40) || "CV"
+  const sirket = b.sirket ?? i.sirket
   const belgeler = [
     { ad: `${kisi}-CV`, baslik: `${cv.ad}, CV`, duzen: basvuru.cvDuzeni(b, cv), enCok: 2 },
-    { ad: `${kisi}-${b.dil === "de" ? "Anschreiben" : "Cover-Letter"}`, baslik: `${cv.ad}, ${b.onyazi.konu}`, duzen: basvuru.onyaziDuzeni(b, cv, i, o.simdi()), enCok: 1 },
+    { ad: `${kisi}-${b.dil === "de" ? "Anschreiben" : "Cover-Letter"}`, baslik: `${cv.ad}, ${b.onyazi.konu}`, duzen: basvuru.onyaziDuzeni(b, cv, { sirket, yer: i.yer }, o.simdi()), enCok: 1 },
   ].map((x) => ({ ...x, pdf: yazi && basvuru.pdf(x.duzen, x.baslik, b.dil, yazi) }))
-  const klasor = `${o.basvuruKlasoru}/${[dosyaAdi(i.sirket ?? "", 40), dosyaAdi(i.baslik.replace(/\([^)]*\)/g, ""), 50)].filter(Boolean).join("_") || id}`
+  const klasor = `${o.basvuruKlasoru}/${[dosyaAdi(sirket ?? "", 40), dosyaAdi(i.baslik.replace(/\([^)]*\)/g, ""), 50)].filter(Boolean).join("_") || id}`
   Deno.mkdirSync(klasor, { recursive: true })
   const yollar = yeniDosyalar(
     klasor,

@@ -420,6 +420,8 @@ dene("başvuru: örnek geçer, dayanağı olmayan her şey reddedilir", () => {
   assert.match(bozuk((b) => b.cv.deneyim.push({ id: "d9" })), /"d9" cv.json'da yok/)
   assert.match(bozuk((b) => (b.cv.diller[1].seviye = "B2")), /Almanca seviyesi cv.json'da "A2"/)
   assert.match(bozuk((b) => b.cv.diller.push({ kaynak: "Fransızca", metin: "Französisch", seviye: "B1" })), /Fransızca/)
+  // Şirket adı yalnızca ilan metnindeki hâliyle düzeltilebilir
+  assert.match(bozuk((b) => (b.sirket = "Başka GmbH")), /sirket: ilan metninde/)
   // Doldurulacak yer kalamaz
   assert.match(bozuk((b) => b.onyazi.paragraflar.push("[Buraya kendi cümleni yaz]")), /boşluk kalmış: "\[Buraya kendi cümleni yaz\]"/)
   assert.match(bozuk((b) => (b.onyazi.hitap = "Sehr geehrte Frau XXX,")), /boşluk kalmış: "XXX"/)
