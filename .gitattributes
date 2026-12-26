@@ -1,0 +1,6 @@
+*.sh text eol=lf
+*.ps1 text eol=lf
+# cmd.exe satır sonlarının CRLF olmasını ister; dosya olduğu gibi kalsın.
+*.cmd -text
+# Yalnızca geliştirme için, kullanıcının indirdiği arşive girmesin.
+/.github export-ignore

@@ -1,0 +1,12 @@
+# Kişisel veriler: hiçbir zaman paylaşılmaz
+veri/
+listeler/
+cv/
+*.pdf
+*.docx
+*.xlsx
+
+# Kurulumun indirdiği Deno
+deno/
+.claude/settings.local.json
+.DS_Store

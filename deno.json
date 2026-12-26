@@ -1,0 +1,7 @@
+{
+  "lock": false,
+  "tasks": {
+    "ilan": "deno run --quiet --no-prompt --allow-net=www.linkedin.com,rest.arbeitsagentur.de,www.arbeitnow.com --allow-read=\"veri,listeler,/System/Library/Fonts/Supplemental/Arial.ttf,/System/Library/Fonts/Supplemental/Arial Bold.ttf,C:/Windows/Fonts/arial.ttf,C:/Windows/Fonts/arialbd.ttf\" --allow-write=veri,listeler program/ilan.ts",
+    "test": "deno test --quiet --no-prompt --allow-read --allow-write test/"
+  }
+}

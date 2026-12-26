@@ -1,0 +1,30 @@
+{
+ "ilanlar": {
+  "ba-10001-1-S": {
+   "id": "ba-10001-1-S",
+   "site": "arbeitsagentur",
+   "kimlik": "10001-1-S",
+   "baslik": "Konstruktionsingenieur <CAD> & \"Statik\" (m/w/d)",
+   "sirket": "Örnek & Söhne GmbH",
+   "yer": "Köln",
+   "tarih": "2027-01-04",
+   "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1-S",
+   "ilkGorulme": "2027-01-05T08:00:00.000Z",
+   "durum": "gosterildi",
+   "ortakUrl": "https://ornek.example/ilan?a=1&b=2"
+  },
+  "li-4000001": {
+   "id": "li-4000001",
+   "site": "linkedin",
+   "kimlik": "4000001",
+   "baslik": "=1+1 Test Engineer",
+   "sirket": "Beispiel AG",
+   "yer": "Berlin",
+   "tarih": null,
+   "url": "https://www.linkedin.com/jobs/view/4000001",
+   "ilkGorulme": "2027-01-05T08:00:00.000Z",
+   "durum": "gosterildi"
+  }
+ },
+ "sonTarama": {}
+}

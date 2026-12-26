@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sh ilan.sh *)",
+      "PowerShell(./ilan.cmd *)",
+      "Edit(/veri/profil.json)",
+      "Edit(/veri/sonuclar/**)"
+    ],
+    "deny": [
+      "WebFetch",
+      "WebSearch",
+      "Edit(/veri/sayac.json)",
+      "Edit(/veri/ilanlar.json)",
+      "Edit(/program/**)",
+      "Edit(/deno.json)",
+      "Edit(/ilan.sh)",
+      "Edit(/ilan.cmd)",
+      "Edit(/hazirla.ps1)",
+      "Edit(/.claude/**)"
+    ]
+  }
+}

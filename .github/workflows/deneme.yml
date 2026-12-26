@@ -1,0 +1,53 @@
+# Kurulumu temiz bir Windows ve Mac'te dener. İş sitelerine istek göndermez.
+name: deneme
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kurulum (PowerShell)
+        shell: powershell
+        run: |
+          if (Get-Command deno -ErrorAction SilentlyContinue) { throw 'Deno zaten kurulu, deneme bir sey gostermez.' }
+          $c = ./ilan.cmd hazirla; $c
+          if ($LASTEXITCODE -ne 0 -or $c[-1] -ne 'HAZIR') { throw 'hazirla' }
+          $c = ./ilan.cmd hazirla; $c
+          if ($c[0] -notmatch 'var') { throw 'ikinci hazirla yeniden indirdi' }
+          $d = (./ilan.cmd durum) -join "`n"; $d
+          if ($LASTEXITCODE -ne 0 -or $d -notmatch '"profil": "yok"') { throw 'durum' }
+      - name: Listeyi kaydet (Excel yok, PDF olmalı)
+        shell: powershell
+        run: |
+          Copy-Item test/ornek/ilanlar.json veri/
+          Copy-Item test/ornek/2027-01-05.md veri/sonuclar/
+          ./ilan.cmd kaydet veri/sonuclar/2027-01-05.md
+          if (-not (Test-Path listeler/almanya-is-ilanlari-2027-01-05.pdf)) { throw 'pdf' }
+          ./ilan.cmd kaydet veri/sonuclar/2027-01-05.md --excel
+          if (-not (Test-Path listeler/almanya-is-ilanlari-2027-01-05.xlsx)) { throw 'excel' }
+      - name: Git Bash
+        shell: bash
+        run: sh ilan.sh hazirla && sh ilan.sh durum
+      - name: Testler
+        shell: powershell
+        run: $env:Path = "$PWD\deno;$env:Path"; deno task test
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kurulum
+        run: |
+          if command -v deno; then echo "Deno zaten kurulu, deneme bir şey göstermez."; exit 1; fi
+          sh ilan.sh hazirla | tee cikti.txt
+          test "$(tail -n 1 cikti.txt)" = HAZIR
+          sh ilan.sh hazirla | grep "Deno: var"
+          sh ilan.sh durum | grep '"profil": "yok"'
+      - name: Listeyi kaydet (Excel yok, PDF olmalı)
+        run: |
+          cp test/ornek/ilanlar.json veri/ && cp test/ornek/2027-01-05.md veri/sonuclar/
+          sh ilan.sh kaydet veri/sonuclar/2027-01-05.md
+          test -s listeler/almanya-is-ilanlari-2027-01-05.pdf
+      - name: Testler
+        run: PATH="$PWD/deno:$PATH" deno task test
