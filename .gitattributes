@@ -4,3 +4,5 @@
 *.cmd -text
 # Yalnızca geliştirme için, kullanıcının indirdiği arşive girmesin.
 /.github export-ignore
+# Kurulum sayfası: https://denizsinaci.github.io/almanya-is-arama/
+/docs export-ignore
