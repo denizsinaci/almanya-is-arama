@@ -1,6 +1,7 @@
 // İnternetsiz testler. Sahte siteler kullanılır, gerçek siteye istek gitmez (test komutunun ağ izni de yok).
 import assert from "node:assert/strict"
 import { baslikUyuyor, calistir } from "../program/ilan.ts"
+import { type Basvuru, basvuruSorunlari, type Cv, cvSorunlari } from "../program/basvuru.ts"
 import { profilSorunlari } from "../program/profil.ts"
 
 const PROFIL = {
@@ -52,7 +53,7 @@ class Sahte {
     this.yaz("profil.json", JSON.stringify(profil))
   }
   yaz(ad: string, metin: string) {
-    Deno.mkdirSync(`${this.kok}/sonuclar`, { recursive: true })
+    Deno.mkdirSync(`${this.kok}/${ad}/..`.replace(/[^/]+\/\.\.$/, ""), { recursive: true })
     Deno.writeTextFileSync(`${this.kok}/${ad}`, metin)
   }
   oku(ad: string) {
@@ -94,6 +95,7 @@ class Sahte {
     const kod = await calistir(args, {
       kok: this.kok,
       listeKlasoru: `${this.kok}/listeler`,
+      basvuruKlasoru: `${this.kok}/basvurular`,
       fetch: this.fetch as typeof fetch,
       simdi: () => new Date(this.saat),
       bekle: (ms) => {
@@ -382,6 +384,106 @@ dene("kaydet: uydurma bağlantı, bozuk tablo ve boş liste dosya yazmaz", async
     assert.match(cikti, hata)
   }
   assert.throws(() => listeler(s), Deno.errors.NotFound)
+})
+
+// --------------------------------------------------------------------------- CV ve ön yazı
+
+const ornek = (ad: string) => Deno.readTextFileSync(new URL(`./ornek/${ad}`, import.meta.url))
+const CV = JSON.parse(ornek("cv.json")) as Cv
+const EK = { ilan: ornek("ilan-metni.txt"), profil: "Makine mühendisi 5" }
+/** Örnek başvuruyu değiştirip sorunlarını verir. */
+const bozuk = (degistir: (b: Basvuru) => void) => {
+  const b = JSON.parse(ornek("basvuru.json")) as Basvuru
+  degistir(b)
+  return basvuruSorunlari(b, CV, EK).join("\n")
+}
+
+dene("başvuru: örnek geçer, dayanağı olmayan her şey reddedilir", () => {
+  assert.deepEqual(cvSorunlari(CV), [])
+  assert.equal(bozuk(() => {}), "")
+  // Beceri
+  assert.match(bozuk((b) => b.cv.beceriler[0].liste.push("Inventor")), /"Inventor" kullanıcının bilgilerinde yok/)
+  assert.match(bozuk((b) => b.cv.beceriler[0].liste.push({ metin: "SAP", kaynak: "SAP" })), /"SAP"/)
+  assert.match(bozuk((b) => b.cv.beceriler[0].liste.push("C")), /"C"/, "C, CATIA ya da C1 içinde geçti sayılmaz")
+  assert.match(bozuk((b) => (b.cv.belgeler = ["Six Sigma"])), /Six Sigma/)
+  // Sayı
+  assert.match(bozuk((b) => (b.cv.deneyim[0].maddeler![0].metin += ", 30 % schneller")), /"30" sayısı/)
+  assert.match(bozuk((b) => (b.cv.ozet = "Ingenieur mit 8 Jahren Erfahrung")), /"8" sayısı/)
+  assert.match(bozuk((b) => b.onyazi.paragraflar.push("Ich habe 12 Projekte geleitet.")), /onyazi: "12"/)
+  assert.equal(bozuk((b) => b.onyazi.paragraflar.push("Ich kann ab 01.03.2027 anfangen.")), "", "ilandaki tarih yazılabilir")
+  // Unvan ve kıdem
+  assert.match(bozuk((b) => (b.cv.baslik = "Senior Konstruktionsingenieur")), /cv.baslik: "Senior"/)
+  assert.match(bozuk((b) => (b.cv.deneyim[0].unvan = "Teamleiter Konstruktion")), /d1 unvanı: "leiter"/)
+  // Kaynak, iş ve dil
+  assert.match(bozuk((b) => (b.cv.deneyim[1].maddeler![0].kaynak = 2)), /d2, 1. madde: kaynak/)
+  assert.match(bozuk((b) => (b.cv.deneyim[1].maddeler![0].kaynak = [])), /d2, 1. madde: kaynak/)
+  assert.match(bozuk((b) => b.cv.deneyim.push({ id: "d9" })), /"d9" cv.json'da yok/)
+  assert.match(bozuk((b) => (b.cv.diller[1].seviye = "B2")), /Almanca seviyesi cv.json'da "A2"/)
+  assert.match(bozuk((b) => b.cv.diller.push({ kaynak: "Fransızca", metin: "Französisch", seviye: "B1" })), /Fransızca/)
+  // Eksik olduğu bilinen şey CV'ye giremez
+  assert.match(bozuk((b) => (b.cv.ozet += " Erfahrung mit SAP PLM.")), /"SAP PLM" hem eksikler/)
+  assert.match(basvuruSorunlari({}, CV, EK).join(), /alanları olmalı/)
+  assert.match(bozuk((b) => (b.cv.deneyim = null as unknown as [])), /cv.deneyim/)
+})
+
+dene("başvuru: cv.json denetimi", () => {
+  assert.match(cvSorunlari({ ...CV, ad: "" }).join(), /ad: boş/)
+  assert.match(cvSorunlari({ ...CV, iletisim: { baglantilar: ["javascript:alert(1)"] } }).join(), /baglantilar/)
+  assert.match(cvSorunlari({ ...CV, projeler: [CV.deneyim[0]] }).join(), /iki kez/)
+  assert.match(cvSorunlari({ ...CV, egitim: undefined }).join(), /egitim: liste/)
+})
+
+const basvurulu = () => {
+  const s = ornekle()
+  s.yaz("profil.json", ornek("profil.json"))
+  s.yaz("cv.json", ornek("cv.json"))
+  s.yaz("metinler/ba-10001-1-S.txt", ornek("ilan-metni.txt"))
+  s.yaz("basvuru/ba-10001-1-S.json", ornek("basvuru.json"))
+  return s
+}
+const KLASOR = "basvurular/Ornek-Sohne-GmbH_Konstruktionsingenieur-CAD-Statik"
+
+dene("bul: listedeki numaradan ilanı bulur", async () => {
+  const s = basvurulu()
+  assert.match((await s.calis("bul", "veri/sonuclar/2027-01-05.md", "1")).cikti, /id: ba-10001-1-S\n[^]*veri\/metinler\/ba-10001-1-S\.txt/)
+  assert.match((await s.calis("bul", "veri/sonuclar/2027-01-05.md", "7")).cikti, /7 numaralı ilan yok/)
+})
+
+dene("basvuru: Word dosyaları; tarih ve şirket cv.json'dan gelir, eskisi silinmez", async () => {
+  const s = basvurulu()
+  const { kod, cikti } = await s.calis("basvuru", "ba-10001-1-S", "--word")
+  assert.equal(kod, 0, cikti)
+  assert.match(cikti, /doldur.*\[Buraya kendi cümleni yaz/)
+  assert.match(cikti, /kullanıcıda olmayan: SAP PLM/)
+  const m = s.oku(`${KLASOR}/Ornek-Kisi-CV.docx`)
+  assert.ok(m.includes(">09/2023 – heute<") && m.includes(">Uydurma Makine A.Ş., Bursa<") && m.includes('w:val="de-DE"'))
+  assert.ok(m.includes('Target="mailto:ornek.kisi@example.com" TargetMode="External"'))
+  assert.ok(!m.includes("SAP PLM"))
+  const o = s.oku(`${KLASOR}/Ornek-Kisi-Anschreiben-TASLAK.docx`)
+  assert.match(o, /<w:highlight w:val="yellow"\/><\/w:rPr><w:t [^>]*>\[Buraya kendi cümleni yaz: neden bu şirket\?\]</)
+  assert.ok(o.includes(">5. Januar 2027<") && o.includes("Örnek &amp; Söhne GmbH"))
+  assert.match((await s.calis("basvuru", "ba-10001-1-S", "--word")).cikti, /Ornek-Kisi-CV_2\.docx[^]*TASLAK_2\.docx/)
+  assert.equal(s.istekler.length, 0)
+})
+
+dene("basvuru: PDF; atlanan iş söylenir; sorun varsa dosya yazılmaz", async () => {
+  const s = basvurulu()
+  const b = JSON.parse(ornek("basvuru.json")) as Basvuru
+  b.cv.deneyim.pop()
+  s.yaz("basvuru/ba-10001-1-S.json", JSON.stringify(b))
+  const { cikti } = await s.calis("basvuru", "ba-10001-1-S", "--pdf", "--word")
+  assert.match(cikti, /Ornek-Kisi-CV\.pdf \(yaklaşık 1 sayfa\)/)
+  assert.match(cikti, /CV'ye girmeyen iş.*Deneme Otomotiv/)
+  assert.ok(new TextDecoder("latin1").decode(Deno.readFileSync(`${s.kok}/${KLASOR}/Ornek-Kisi-CV.pdf`)).includes("/URI(mailto:ornek.kisi@example.com)"))
+
+  Deno.removeSync(`${s.kok}/basvurular`, { recursive: true })
+  b.cv.beceriler[0].liste.push("Inventor")
+  s.yaz("basvuru/ba-10001-1-S.json", JSON.stringify(b))
+  assert.equal((await s.calis("basvuru", "ba-10001-1-S", "--word")).kod, 1)
+  assert.equal((await s.calis("basvuru", "../../cv")).kod, 1)
+  Deno.removeSync(`${s.kok}/cv.json`)
+  assert.match((await s.calis("basvuru", "ba-10001-1-S", "--word")).cikti, /cv\.json yok/)
+  assert.throws(() => Deno.statSync(`${s.kok}/basvurular`), Deno.errors.NotFound)
 })
 
 dene("oku: --sakla olmadan ve bilinmeyen id ile çalışmaz, hiçbir ilanı elemez", async () => {

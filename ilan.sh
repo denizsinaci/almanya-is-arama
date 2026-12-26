@@ -2,7 +2,7 @@
 # İş arama programını çalıştırır. Mac içindir; Windows'ta Git Bash ile de çalışır (yoksa ilan.cmd).
 #
 #   sh ilan.sh hazirla                  bilgisayarda eksik olanı bulur ve indirir
-#   sh ilan.sh durum | tara | oku | bitti | kaydet
+#   sh ilan.sh durum | tara | oku | bitti | kaydet | bul | basvuru
 #
 # Tek ihtiyaç Deno (https://deno.com). Bilgisayarda varsa o kullanılır; yoksa bu klasörün içine,
 # deno/ klasörüne iner. Yönetici şifresi gerekmez, bilgisayarın geri kalanında bir şey değişmez.
@@ -22,10 +22,11 @@ deno_var() {
     deno --version 2>/dev/null | grep -q '^deno 2\.'
 }
 
-excel_var() {
+# $1: Excel ya da Word
+office_var() {
     case "$(uname -s)" in
-        MINGW* | MSYS* | CYGWIN*) reg query 'HKCR\Excel.Application\CLSID' >/dev/null 2>&1 ;;
-        *) [ -d "/Applications/Microsoft Excel.app" ] || [ -d "$HOME/Applications/Microsoft Excel.app" ] ;;
+        MINGW* | MSYS* | CYGWIN*) reg query "HKCR\\$1.Application\\CLSID" >/dev/null 2>&1 ;;
+        *) [ -d "/Applications/Microsoft $1.app" ] || [ -d "$HOME/Applications/Microsoft $1.app" ] ;;
     esac
 }
 
@@ -61,7 +62,7 @@ main() {
     export PATH
 
     if [ "${1:-}" = hazirla ]; then
-        for ad in CLAUDE.md deno.json program/ilan.ts .claude/settings.json .claude/skills/tanisma/SKILL.md .claude/skills/is-ara/SKILL.md; do
+        for ad in CLAUDE.md deno.json program/ilan.ts .claude/settings.json .claude/skills/tanisma/SKILL.md .claude/skills/is-ara/SKILL.md .claude/skills/basvuru/SKILL.md; do
             [ -f "$ad" ] || hata "Paket eksik inmiş ($ad yok). Paketi gizli klasörleriyle birlikte yeniden indir."
         done
         case "$(uname -s)" in
@@ -79,9 +80,10 @@ main() {
     fi
 
     deno_var || hata "Deno yok. Önce şunu çalıştır: hazirla"
-    if [ "${1:-}" = kaydet ]; then
-        if excel_var; then set -- "$@" --excel; else set -- "$@" --pdf; fi
-    fi
+    case "${1:-}" in
+        kaydet) if office_var Excel; then set -- "$@" --excel; else set -- "$@" --pdf; fi ;;
+        basvuru) if office_var Word; then set -- "$@" --word; else set -- "$@" --pdf; fi ;;
+    esac
     exec deno task --quiet ilan "$@"
 }
 

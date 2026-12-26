@@ -1,0 +1,34 @@
+{
+ "ozet": "Uydurma kişi",
+ "meslek": "Makine mühendisi",
+ "deneyimYili": 5,
+ "beceriler": [
+  "SolidWorks"
+ ],
+ "diller": {
+  "İngilizce": "C1",
+  "Almanca": "A2"
+ },
+ "calismaIzni": "Mavi Kart gerekiyor",
+ "yer": {
+  "aciklama": "tüm Almanya",
+  "linkedin": "Germany",
+  "arbeitsagentur": null,
+  "yaricapKm": 50
+ },
+ "izinler": {
+  "linkedin": false,
+  "arbeitsagentur": false
+ },
+ "aramalar": {
+  "linkedin": [
+   "design engineer"
+  ],
+  "arbeitsagentur": [
+   "Konstruktionsingenieur"
+  ],
+  "baslikKelimeleri": [
+   "konstrukt"
+  ]
+ }
+}

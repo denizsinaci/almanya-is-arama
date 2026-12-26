@@ -96,9 +96,15 @@ Dosyadaki metni aynen sohbete yaz. Altına gerekiyorsa tek satır ekle:
 - Bir site durduysa ya da sınır dolduysa: "LinkedIn bugün aramayı durdurdu, yarın devam ederim."
 - Saklanan aday varsa: "24 uygun ilan yarına kaldı."
 
-Sonra: "Merak ettiğin ilanın numarasını yaz, ayrıntısını anlatayım. Yarın yine 'bana iş ara' yazman yeterli."
+Sonra: "Bir ilanı merak ettiysen '3'ü anlat' yaz. Yarın yine 'bana iş ara' yazman yeterli."
 
-En son satır, listede en az bir ilan varsa: "Bu listeyi bağlantılarıyla birlikte bir dosyaya kaydedeyim mi? (Evet / Hayır)"
+En son, listede en az bir ilan varsa şu iki soru:
+
+> 1. Hangi ilanı beğendin? Numarasını yaz, o ilana göre CV'ni ve ön yazı taslağını hazırlayayım.
+> 2. Bu listeyi bağlantılarıyla birlikte bir dosyaya kaydedeyim mi? (Evet / Hayır)
+
+- Kullanıcı yalnızca numara yazarsa **basvuru** becerisine geç. Birden çok numara yazarsa sırayla, her biri için ayrı ayrı.
+- "3'ü anlat" derse `veri/metinler/<id>.txt` dosyasını oku ve anlat: iş ne, şartlar neler, onda olan ve olmayan ne, başvurmadan önce şirkete ne sormalı. Id için: `ilan bul veri/sonuclar/<dosya>.md 3`. Sonunda o ilana CV ve ön yazı isteyip istemediğini sor.
 
 ## 6. İstenirse dosyaya kaydet
 
@@ -109,5 +115,3 @@ Yalnızca kullanıcı "evet" derse ya da kendisi isterse: `ilan kaydet veri/sonu
 - Çıktıdaki dosyayı tıklanabilir bağlantı olarak ver ve yerini söyle: "Kaydettim: almanya-is-ilanlari-2027-01-05.xlsx. Bu klasördeki `listeler` klasöründe."
 - Tablo hatası verirse sonuç dosyasındaki satırı 4. adımdaki biçime getir ve yeniden çalıştır.
 - "Hayır" derse ya da cevap vermeden başka bir şey sorarsa yeniden sorma.
-
-Kullanıcı numara yazarsa `veri/metinler/<id>.txt` dosyasını oku ve anlat: iş ne, şartlar neler, onda olan ve olmayan ne, başvurmadan önce şirkete ne sormalı.

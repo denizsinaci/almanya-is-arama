@@ -1,0 +1,62 @@
+{
+ "ad": "Örnek Kişi",
+ "iletisim": {
+  "yer": "Bursa, Türkiye",
+  "telefon": "+90 555 000 00 00",
+  "eposta": "ornek.kisi@example.com",
+  "baglantilar": [
+   "https://www.linkedin.com/in/ornek-kisi"
+  ]
+ },
+ "deneyim": [
+  {
+   "id": "d1",
+   "unvan": "Mechanical Design Engineer",
+   "kurum": "Uydurma Makine A.Ş.",
+   "yer": "Bursa",
+   "bas": "09/2023",
+   "bit": "devam",
+   "maddeler": [
+    "Designed housings and drive units in SolidWorks and CATIA V5, from concept to series production",
+    "Structural and thermal analysis with Ansys; tolerance analysis and GD&T drawings",
+    "Prototype builds, test plans and design reviews with suppliers (DFM)"
+   ]
+  },
+  {
+   "id": "d2",
+   "unvan": "Junior Product Development Engineer",
+   "kurum": "Deneme Otomotiv Ltd.",
+   "yer": "Kocaeli",
+   "bas": "08/2021",
+   "bit": "08/2023",
+   "maddeler": [
+    "Sheet metal and injection moulded parts, BOM management, release drawings"
+   ]
+  }
+ ],
+ "projeler": [],
+ "egitim": [
+  {
+   "id": "e1",
+   "unvan": "B.Sc. Mechanical Engineering",
+   "kurum": "Uydurma Üniversitesi",
+   "bit": "2021",
+   "maddeler": []
+  }
+ ],
+ "beceriler": [
+  "SolidWorks",
+  "CATIA V5",
+  "Ansys Mechanical",
+  "GD&T",
+  "DFM",
+  "FMEA",
+  "basic Python"
+ ],
+ "belgeler": [],
+ "diller": {
+  "Türkçe": "ana dil",
+  "İngilizce": "C1, IELTS 7.5",
+  "Almanca": "A2"
+ }
+}

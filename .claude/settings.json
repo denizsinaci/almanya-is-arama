@@ -4,7 +4,9 @@
       "Bash(sh ilan.sh *)",
       "PowerShell(./ilan.cmd *)",
       "Edit(/veri/profil.json)",
-      "Edit(/veri/sonuclar/**)"
+      "Edit(/veri/sonuclar/**)",
+      "Edit(/veri/cv.json)",
+      "Edit(/veri/basvuru/**)"
     ],
     "deny": [
       "WebFetch",

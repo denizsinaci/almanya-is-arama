@@ -1,0 +1,108 @@
+{
+ "dil": "de",
+ "cv": {
+  "baslik": "Konstruktionsingenieur",
+  "ozet": "Maschinenbauingenieur mit 5 Jahren Erfahrung in Konstruktion und Produktentwicklung. Schwerpunkte: Gehäuse und Antriebseinheiten in SolidWorks, FEM-Berechnungen mit Ansys und Toleranzanalysen, vom Konzept bis zur Serie.",
+  "beceriler": [
+   {
+    "grup": "Konstruktion",
+    "liste": [
+     "SolidWorks",
+     "CATIA V5",
+     {
+      "metin": "Form- und Lagetoleranzen (GD&T)",
+      "kaynak": "GD&T"
+     }
+    ]
+   },
+   {
+    "grup": "Berechnung",
+    "liste": [
+     "Ansys Mechanical",
+     {
+      "metin": "Toleranzanalyse",
+      "kaynak": "tolerance analysis"
+     }
+    ]
+   },
+   {
+    "grup": "Entwicklung",
+    "liste": [
+     "DFM",
+     "FMEA",
+     {
+      "metin": "Stücklisten",
+      "kaynak": "BOM management"
+     }
+    ]
+   }
+  ],
+  "deneyim": [
+   {
+    "id": "d1",
+    "unvan": "Konstruktionsingenieur",
+    "maddeler": [
+     {
+      "kaynak": 1,
+      "metin": "Konstruktion von Gehäusen und Antriebseinheiten in SolidWorks und CATIA V5, vom Konzept bis zur Serienproduktion"
+     },
+     {
+      "kaynak": 2,
+      "metin": "FEM-Berechnungen (Struktur und Thermik) mit Ansys, Toleranzanalysen und Zeichnungen nach GD&T"
+     },
+     {
+      "kaynak": 3,
+      "metin": "Abstimmung mit Lieferanten in Design-Reviews (DFM), Prototypenbau und Testpläne"
+     }
+    ]
+   },
+   {
+    "id": "d2",
+    "unvan": "Junior-Entwicklungsingenieur",
+    "maddeler": [
+     {
+      "kaynak": 1,
+      "metin": "Blech- und Spritzgussteile, Stücklisten und Freigabezeichnungen"
+     }
+    ]
+   }
+  ],
+  "egitim": [
+   {
+    "id": "e1",
+    "unvan": "B.Sc. Maschinenbau"
+   }
+  ],
+  "diller": [
+   {
+    "kaynak": "İngilizce",
+    "metin": "Englisch",
+    "seviye": "C1, IELTS 7.5"
+   },
+   {
+    "kaynak": "Almanca",
+    "metin": "Deutsch",
+    "seviye": "A2"
+   },
+   {
+    "kaynak": "Türkçe",
+    "metin": "Türkisch",
+    "seviye": "Muttersprache"
+   }
+  ]
+ },
+ "onyazi": {
+  "konu": "Bewerbung als Konstruktionsingenieur",
+  "hitap": "Sehr geehrte Damen und Herren,",
+  "paragraflar": [
+   "Sie suchen Verstärkung für die Konstruktion von Gehäusen und Baugruppen in SolidWorks. Genau das mache ich seit September 2023 bei Uydurma Makine: Ich entwickle Gehäuse und Antriebseinheiten vom Konzept bis zur Serienproduktion.",
+   "FEM-Berechnungen mit Ansys und Toleranzanalysen gehören zu meiner täglichen Arbeit. In Design-Reviews stimme ich die Teile mit Lieferanten ab, damit sie sich gut fertigen lassen. Mit SAP PLM habe ich noch nicht gearbeitet; Stücklisten und Freigabezeichnungen kenne ich aus meiner Zeit bei Deneme Otomotiv.",
+   "[Buraya kendi cümleni yaz: neden bu şirket?]",
+   "Englisch spreche ich auf dem Niveau C1, mein Deutsch (A2) baue ich weiter aus. Über ein Gespräch freue ich mich."
+  ],
+  "kapanis": "Mit freundlichen Grüßen"
+ },
+ "eksikler": [
+  "SAP PLM"
+ ]
+}

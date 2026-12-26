@@ -23,7 +23,7 @@ Son satır `HAZIR` ise devam et. `HATA:` yazıyorsa nedenini kullanıcıya sade 
 
 ## 3. Tanış ve ara
 
-**tanisma** becerisini kullan, bitince o seni **is-ara** becerisine geçirir. Beceri listende görünmüyorsa dosyaları doğrudan oku ve uygula: `.claude/skills/tanisma/SKILL.md`, `.claude/skills/is-ara/SKILL.md`.
+**tanisma** becerisini kullan, bitince o seni **is-ara** becerisine geçirir. Beceri listende görünmüyorsa dosyaları doğrudan oku ve uygula: `.claude/skills/tanisma/SKILL.md`, `.claude/skills/is-ara/SKILL.md`; CV ve ön yazı için `.claude/skills/basvuru/SKILL.md`.
 
 Profil zaten varsa (`ilan durum` çıktısında `profil` alanı "tamam") kullanıcı paketi güncellemiştir: tanışmayı atla, aramaya geç.
 

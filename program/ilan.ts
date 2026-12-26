@@ -5,9 +5,12 @@
 //   ilan oku <id>... --sakla <id>...    seçilen ilanların metnini alır, veri/okunacak/ içine yazar
 //   ilan bitti <dosya>                  sonuç dosyasındaki bağlantıları denetler, ilanları kapatır
 //   ilan kaydet <dosya> [--excel|--pdf] sonuç listesini listeler/ içine Excel ya da PDF olarak yazar
+//   ilan bul <dosya> <no>               sonuç listesindeki ilanın id'sini ve metninin yerini söyler
+//   ilan basvuru <id> [--word|--pdf]    CV ve ön yazı taslağını basvurular/ içine yazar
 import { Istekci, type Ortam, SINIRLAR, type Site, SITE_ADI, SiteBitti } from "./sinir.ts"
 import { Depo, type Ilan } from "./depo.ts"
 import { type Profil, profilSorunlari } from "./profil.ts"
+import * as basvuru from "./basvuru.ts"
 import { excel, type Liste, pdf, tabloOku } from "./liste.ts"
 import * as li from "./siteler/linkedin.ts"
 import * as ba from "./siteler/arbeitsagentur.ts"
@@ -27,6 +30,8 @@ export interface TamOrtam extends Pick<Ortam, "fetch" | "simdi" | "bekle"> {
   kok: string
   /** Kullanıcının istediği Excel ve PDF dosyaları */
   listeKlasoru: string
+  /** İlana göre yazılan CV ve ön yazılar */
+  basvuruKlasoru: string
   yaz: (satir: string) => void
 }
 
@@ -458,21 +463,88 @@ function kaydet(args: string[], d: Depo, o: TamOrtam) {
     o.yaz("Bu bilgisayarda PDF için gereken yazı tipi (Arial) bulunamadı, Excel dosyası yazıldı.")
     bicim = "--excel"
   }
-  const veri = yazi ? pdf(liste, ...yazi) : excel(liste)
+  const veri = yazi ? pdf(liste, yazi) : excel(liste)
   Deno.mkdirSync(o.listeKlasoru, { recursive: true })
-  const govde = `almanya-is-ilanlari-${ad.slice("sonuclar/".length, -".md".length)}`
-  // Eskisinin üstüne yazılmaz: kullanıcı içine not almış olabilir.
-  for (let n = 1;; n++) {
-    const yol = `${o.listeKlasoru}/${govde}${n > 1 ? `_${n}` : ""}${bicim === "--pdf" ? ".pdf" : ".xlsx"}`
+  const [yol] = yeniDosyalar(o.listeKlasoru, [{ ad: `almanya-is-ilanlari-${ad.slice("sonuclar/".length, -".md".length)}`, uzanti: bicim === "--pdf" ? ".pdf" : ".xlsx", veri }])
+  o.yaz(`Kaydedildi: ${yol} (${liste.satirlar.length} ilan)`)
+}
+
+/** Dosyaları yazar. Eskisinin üstüne yazmaz, hepsinin sonuna aynı sırayı ekler: kullanıcı eskisini düzeltmiş olabilir. */
+function yeniDosyalar(klasor: string, dosyalar: { ad: string; uzanti: string; veri: Uint8Array }[]): string[] {
+  const varMi = (yol: string) => {
     try {
-      Deno.writeFileSync(yol, veri, { createNew: true })
+      Deno.statSync(yol)
+      return true
     } catch (e) {
-      if (e instanceof Deno.errors.AlreadyExists) continue
+      if (e instanceof Deno.errors.NotFound) return false
       throw e
     }
-    o.yaz(`Kaydedildi: ${yol} (${liste.satirlar.length} ilan)`)
-    return
   }
+  for (let n = 1;; n++) {
+    const yollar = dosyalar.map((d) => `${klasor}/${d.ad}${n > 1 ? `_${n}` : ""}${d.uzanti}`)
+    if (yollar.some(varMi)) continue
+    yollar.forEach((yol, i) => Deno.writeFileSync(yol, dosyalar[i].veri, { createNew: true }))
+    return yollar
+  }
+}
+
+function bul(args: string[], d: Depo, o: TamOrtam) {
+  const { ad, metin } = sonucOku(args[0], d)
+  const s = tabloOku(metin).satirlar.find((s) => String(s.no) === args[1])
+  if (!s) throw new Kullanim(`veri/${ad} içinde ${args[1] ?? "?"} numaralı ilan yok`)
+  const i = Object.values(d.kayit.ilanlar).find((i) => i.url === s.url || i.ortakUrl === s.url)!
+  o.yaz(`id: ${i.id}\nBaşlık: ${tekSatir(i.baslik)}\nŞirket: ${tekSatir(i.sirket) || "yazmıyor"}\nBağlantı: ${s.url}\nMetin: veri/metinler/${i.id}.txt`)
+}
+
+/** Dosya ve klasör adı için: "Örnek & Söhne GmbH" -> "Ornek-Sohne-GmbH" */
+const dosyaAdi = (m: string, enCok: number) =>
+  m.replace(/ß/g, "ss").replace(/ı/g, "i").replace(/[øØ]/g, "o").replace(/[łŁ]/g, "l").normalize("NFKD").replace(/\p{M}/gu, "").replace(/[^A-Za-z0-9]+/g, "-").slice(0, enCok).replace(/^-+|-+$/g, "")
+
+function basvuruYaz(args: string[], d: Depo, o: TamOrtam) {
+  const id = args[0] ?? ""
+  const i = Object.hasOwn(d.kayit.ilanlar, id) ? d.kayit.ilanlar[id] : null
+  if (!i) throw new Kullanim(`bilinmeyen id: ${id || "(boş)"}. Listedeki numaradan id bulmak için: ilan bul <sonuç dosyası> <no>`)
+  const json = (ad: string): unknown => {
+    const ham = d.oku(ad)
+    if (ham === null) throw new Kullanim(`veri/${ad} yok (basvuru becerisine bak)`)
+    try {
+      return JSON.parse(ham)
+    } catch (e) {
+      throw new Kullanim(`veri/${ad} okunamadı: ${(e as Error).message}`)
+    }
+  }
+  const cv = json("cv.json") as basvuru.Cv
+  let sorun = basvuru.cvSorunlari(cv)
+  if (sorun.length) throw new Kullanim("veri/cv.json dosyasında sorun var:\n- " + sorun.join("\n- "))
+  const b = json(`basvuru/${id}.json`) as basvuru.Basvuru
+  const p = profilOku(d)
+  sorun = basvuru.basvuruSorunlari(b, cv, { ilan: `${i.baslik}\n${d.metinOku(id) ?? ""}`, profil: `${p.meslek} ${p.deneyimYili}` })
+  if (sorun.length) throw new Kullanim(`veri/basvuru/${id}.json dosyasında sorun var. Metni düzelt; kullanıcının söylemediği bir şeyi cv.json'a ekleme.\n- ` + sorun.join("\n- "))
+
+  let bicim = args.find((a) => a === "--word" || a === "--pdf") ?? "--word"
+  const yazi = yaziTipiOku()
+  if (bicim === "--pdf" && !yazi) {
+    o.yaz("Bu bilgisayarda PDF için gereken yazı tipi (Arial) bulunamadı, Word dosyası yazıldı.")
+    bicim = "--word"
+  }
+  const kisi = dosyaAdi(cv.ad, 40) || "CV"
+  const belgeler = [
+    { ad: `${kisi}-CV`, baslik: `${cv.ad}, CV`, duzen: basvuru.cvDuzeni(b, cv), enCok: 2 },
+    { ad: `${kisi}-${b.dil === "de" ? "Anschreiben" : "Cover-Letter"}-TASLAK`, baslik: `${cv.ad}, ${b.onyazi.konu}`, duzen: basvuru.onyaziDuzeni(b, cv, i, o.simdi()), enCok: 1 },
+  ].map((x) => ({ ...x, pdf: yazi && basvuru.pdf(x.duzen, x.baslik, b.dil, yazi) }))
+  const klasor = `${o.basvuruKlasoru}/${[dosyaAdi(i.sirket ?? "", 40), dosyaAdi(i.baslik.replace(/\([^)]*\)/g, ""), 50)].filter(Boolean).join("_") || id}`
+  Deno.mkdirSync(klasor, { recursive: true })
+  const yollar = yeniDosyalar(
+    klasor,
+    belgeler.map((x) => bicim === "--pdf" ? { ad: x.ad, uzanti: ".pdf", veri: x.pdf!.veri } : { ad: x.ad, uzanti: ".docx", veri: basvuru.word(x.duzen, x.baslik, b.dil) }),
+  )
+  yollar.forEach((yol, n) => {
+    const s = belgeler[n].pdf?.sayfa
+    o.yaz(`Kaydedildi: ${yol}${s ? ` (yaklaşık ${s} sayfa${s > belgeler[n].enCok ? `; en çok ${belgeler[n].enCok} olmalı, kısalt ve yeniden yaz` : ""})` : ""}`)
+  })
+  for (const k of basvuru.girmeyenler(b, cv)) o.yaz(`CV'ye girmeyen iş, kullanıcıya söyle: ${k.unvan}, ${k.kurum}`)
+  for (const m of basvuru.bosluklar(b)) o.yaz(`Ön yazıda kullanıcının dolduracağı yer: ${m}`)
+  if (b.eksikler.length) o.yaz(`İlanın istediği, kullanıcıda olmayan: ${b.eksikler.join("; ")}`)
 }
 
 function durum(d: Depo, ist: Istekci, o: TamOrtam) {
@@ -493,6 +565,7 @@ function durum(d: Depo, ist: Istekci, o: TamOrtam) {
       {
         profil: ham === null ? "yok" : sorun.length ? "sorunlu" : "tamam",
         ...(sorun.length ? { profilSorunlari: sorun } : {}),
+        cvBilgisi: d.oku("cv.json") === null ? "yok" : "var",
         siteler: Object.fromEntries((Object.keys(SINIRLAR) as Site[]).map((s) => [s, { acik: p ? acikSiteler(p).includes(s) : null, ...ist.ozet(s) }])),
         bekleyenAday: d.olanlar("yeni").length,
         degerlendirilmemis: d.olanlar("okundu").length,
@@ -526,7 +599,9 @@ export async function calistir(args: string[], o: TamOrtam): Promise<number> {
     else if (komut === "oku") await oku(gerisi, d, ist, o)
     else if (komut === "bitti") bitti(gerisi, d, o)
     else if (komut === "kaydet") kaydet(gerisi, d, o)
-    else throw new Kullanim("Komutlar: durum, tara, oku <id>... --sakla <id>..., bitti <dosya>, kaydet <dosya>")
+    else if (komut === "bul") bul(gerisi, d, o)
+    else if (komut === "basvuru") basvuruYaz(gerisi, d, o)
+    else throw new Kullanim("Komutlar: durum, tara, oku <id>... --sakla <id>..., bitti <dosya>, kaydet <dosya>, bul <dosya> <no>, basvuru <id>")
     return 0
   } catch (e) {
     o.yaz(`HATA: ${(e as Error).message}`)
@@ -540,6 +615,7 @@ if (import.meta.main) {
   Deno.exitCode = await calistir(Deno.args, {
     kok: "veri",
     listeKlasoru: "listeler",
+    basvuruKlasoru: "basvurular",
     fetch,
     simdi: () => new Date(),
     bekle: (ms) => new Promise((r) => setTimeout(r, ms)),

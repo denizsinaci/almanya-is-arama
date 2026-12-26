@@ -13,13 +13,13 @@ Kullanıcı CV'yi zaten verdiyse bu adımı atla. Vermediyse şunu yaz:
 
 > Merhaba! Sana Almanya'da iş arayacağım. Önce seni tanıyayım.
 >
-> **CV'ni PDF olarak bu pencereye sürükle ve gönder.** CV'n yoksa kendini iki üç cümleyle anlat: mesleğin, kaç yıl deneyimin var, hangi programları kullanıyorsun, İngilizce ve Almancan ne seviyede?
+> **CV'ni PDF olarak bu pencereye sürükle ve gönder.** CV'n yoksa da olur, sonra birlikte hazırlarız; şimdilik kendini iki üç cümleyle anlat: mesleğin, kaç yıl deneyimin var, hangi programları kullanıyorsun, İngilizce ve Almancan ne seviyede?
 >
 > Bilmen gereken: CV'ni Claude okur, yani içeriği Claude'u yapan Anthropic'e gider. İş sitelerine CV'n gitmez, onlara yalnızca arama kelimeleri ve şehir gider.
 
 - PDF'yi Read ile oku. 10 sayfadan uzunsa ilk 10 sayfa yeter.
 - Word dosyasını okuyamıyorsan PDF olarak kaydedip yeniden sürüklemesini iste.
-- CV'yi kopyalama, başka yere kaydetme.
+- CV'yi kopyalama, başka yere kaydetme. Bilgileri yalnızca kullanıcı bir ilana CV isteyince **basvuru** becerisi `veri/cv.json` dosyasına yazar. Dosya zaten varsa ve kullanıcı yeni CV verdiyse onu da güncelle.
 
 ## 2. Anladığını özetle, eksikleri tek mesajda sor
 

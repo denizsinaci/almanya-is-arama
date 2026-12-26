@@ -27,6 +27,19 @@ jobs:
           if (-not (Test-Path listeler/almanya-is-ilanlari-2027-01-05.pdf)) { throw 'pdf' }
           ./ilan.cmd kaydet veri/sonuclar/2027-01-05.md --excel
           if (-not (Test-Path listeler/almanya-is-ilanlari-2027-01-05.xlsx)) { throw 'excel' }
+      - name: CV ve ön yazı (Word yok, PDF olmalı)
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force veri/basvuru | Out-Null
+          Copy-Item test/ornek/cv.json, test/ornek/profil.json veri/
+          Copy-Item test/ornek/basvuru.json veri/basvuru/ba-10001-1-S.json
+          Copy-Item test/ornek/ilan-metni.txt veri/metinler/ba-10001-1-S.txt
+          ./ilan.cmd bul veri/sonuclar/2027-01-05.md 1
+          ./ilan.cmd basvuru ba-10001-1-S
+          if ((Get-ChildItem basvurular -Recurse -Filter *.pdf).Count -ne 2) { throw 'pdf' }
+          ./ilan.cmd basvuru ba-10001-1-S --word
+          if ((Get-ChildItem basvurular -Recurse -Filter *.docx).Count -ne 2) { throw 'word' }
+          Remove-Item veri/profil.json
       - name: Git Bash
         shell: bash
         run: sh ilan.sh hazirla && sh ilan.sh durum
@@ -49,5 +62,13 @@ jobs:
           cp test/ornek/ilanlar.json veri/ && cp test/ornek/2027-01-05.md veri/sonuclar/
           sh ilan.sh kaydet veri/sonuclar/2027-01-05.md
           test -s listeler/almanya-is-ilanlari-2027-01-05.pdf
+      - name: CV ve ön yazı (Word yok, PDF olmalı)
+        run: |
+          mkdir -p veri/basvuru
+          cp test/ornek/cv.json test/ornek/profil.json veri/
+          cp test/ornek/basvuru.json veri/basvuru/ba-10001-1-S.json
+          cp test/ornek/ilan-metni.txt veri/metinler/ba-10001-1-S.txt
+          sh ilan.sh basvuru ba-10001-1-S
+          test "$(find basvurular -name '*.pdf' | wc -l)" -eq 2
       - name: Testler
         run: PATH="$PWD/deno:$PATH" deno task test

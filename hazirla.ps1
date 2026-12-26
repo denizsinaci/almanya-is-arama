@@ -21,7 +21,7 @@ function DenoVar {
 
 $gecici = $null
 try {
-    foreach ($ad in 'CLAUDE.md', 'deno.json', 'program/ilan.ts', '.claude/settings.json', '.claude/skills/tanisma/SKILL.md', '.claude/skills/is-ara/SKILL.md') {
+    foreach ($ad in 'CLAUDE.md', 'deno.json', 'program/ilan.ts', '.claude/settings.json', '.claude/skills/tanisma/SKILL.md', '.claude/skills/is-ara/SKILL.md', '.claude/skills/basvuru/SKILL.md') {
         if (-not (Test-Path -LiteralPath (Join-Path $PSScriptRoot $ad))) { throw "Paket eksik inmis ($ad yok). Paketi gizli klasorleriyle birlikte yeniden indir." }
     }
     if (DenoVar) {
