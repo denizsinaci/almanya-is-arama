@@ -8,8 +8,9 @@
 <meta property="og:title" content="Almanya'da iş ilanlarını Claude okusun">
 <meta property="og:description" content="Ücretsiz araç, 5 adımda kuruluyor. Ücretli Claude ve bilgisayar gerekiyor.">
 <meta property="og:locale" content="tr_TR">
-<meta property="og:url" content="https://denizsinaci.github.io/almanya-is-arama/">
-<meta property="og:image" content="https://denizsinaci.github.io/almanya-is-arama/onizleme.png">
+<meta property="og:url" content="https://travelingdeniz.com/almanya-is-arama/">
+<meta property="og:image" content="https://travelingdeniz.com/almanya-is-arama/onizleme.png">
+<link rel="canonical" href="https://travelingdeniz.com/almanya-is-arama/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FFC83D'/%3E%3Ccircle cx='14' cy='14' r='6.5' fill='none' stroke='%230B1730' stroke-width='3.4'/%3E%3Cpath d='M19 19l6.5 6.5' stroke='%230B1730' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -115,7 +116,7 @@ footer p+p{margin-top:10px;font-size:15px}
 <section class="band phone" id="telefon" hidden><div class="in">
   <h2>Bu sayfayı bilgisayarında aç</h2>
   <p>Araç telefonda çalışmıyor. Bilgisayarında tarayıcıyı aç ve şu adresi yaz:</p>
-  <b class="url">denizsinaci.github.io/<wbr><span>almanya-is-arama</span></b>
+  <b class="url">travelingdeniz.com/<wbr><span>almanya-is-arama</span></b>
   <button id="gonder" data-goatcounter-click="is-link-gonder" data-goatcounter-title="İş arama: linki kendime gönder" type="button">Linki kendime gönder</button>
 </div></section>
 
@@ -184,7 +185,7 @@ Yazılımcı değilim. Benimle Türkçe, kısa ve sade konuş.</pre></div></div>
 
 <footer class="band"><div class="in">
   <p>Almanya'da yaşam, mühendislik kariyeri ve yaptığım araçlar: <a href="https://www.instagram.com/travelingdeniz" data-goatcounter-click="is-instagram" data-goatcounter-title="İş arama: Instagram">@travelingdeniz</a></p>
-  <p>Temeli açık kaynak <a href="https://github.com/ai-job-search-dev/ai-job-search">AI Job Search</a> projesi. Bu araç Anthropic'in ya da iş sitelerinin ürünü değildir.</p><p><a href="https://travelingdeniz.com/">travelingdeniz.com</a> · <a href="https://travelingdeniz.com/impressum/">Impressum · Datenschutz</a></p>
+  <p>Temeli açık kaynak <a href="https://github.com/ai-job-search-dev/ai-job-search">AI Job Search</a> projesi. Bu araç Anthropic'in ya da iş sitelerinin ürünü değildir.</p><p><a href="https://travelingdeniz.com/" data-goatcounter-click="is-ana-sayfa" data-goatcounter-title="İş arama: ana sayfaya geçiş">travelingdeniz.com</a> · <a href="https://travelingdeniz.com/impressum/">Impressum · Datenschutz</a></p>
 </div></footer>
 
 <script>
@@ -204,7 +205,7 @@ Yazılımcı değilim. Benimle Türkçe, kısa ve sade konuş.</pre></div></div>
   if (phone) {
     $('telefon').hidden = false;
     document.querySelector('.say .go').href = '#telefon';
-    const url = 'https://denizsinaci.github.io/almanya-is-arama/', b = $('gonder');
+    const url = 'https://travelingdeniz.com/almanya-is-arama/', b = $('gonder');
     if (!navigator.share) b.textContent = 'Linki kopyala';
     b.addEventListener('click', () => {
       if (navigator.share) navigator.share({ title: "Almanya'da iş arama aracı", url }).catch(e => { if (e.name !== 'AbortError') copy(url, b); });
